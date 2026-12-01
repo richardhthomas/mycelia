@@ -185,11 +185,21 @@ class GameState {
         let noOfMycelia = Math.floor(Math.random() * 4) + 2;
         for (let i=0; i<noOfMycelia; i++) {
             let myceliumParams = myceliaParams[i];
+            //randomise starting position
             let xPosn, yPosn;
             do {
                 xPosn = Math.floor(Math.random() * 1000) + 100;
                 yPosn = Math.floor(Math.random() * 500) + 100;
             } while (! this.myceliumHasRoom({xposn: xPosn, yposn: yPosn}));
+            //randomise open ends
+            let openEnds = [0,2,4,6,8,10,12,14];
+            let noOpenEndsSplice = Math.floor(Math.random() * 8);
+            for (let j=0; j<noOpenEndsSplice; j++) {
+                let splicePosn = Math.floor(Math.random() * openEnds.length);
+                openEnds.splice(splicePosn, 1);
+            }
+            //create mycelium using random params from above and passed in
+            //params
             let newMycelium = new Mycelium(
                 myceliumParams[0],  
                 myceliumParams[1],
@@ -197,11 +207,9 @@ class GameState {
                 myceliumParams[3],
                 myceliumParams[4],
                 {xposn: xPosn, yposn: yPosn},
-                myceliumParams[6]);
+                openEnds);
             this.mycelia.push(newMycelium);
         }
-        //generate random starting openEnds for each mycelium.
-
     }
 
 

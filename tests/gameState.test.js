@@ -142,7 +142,12 @@ test ('randomiseStartingMycelia randomises mycelia params', () => {
         }
     }
     //still need to write testing for randomised openEnds... once I've decided
-    //on the rules governing that
+    //on the rules governing that. Currently just checks there are no more than
+    //8.
+    for (let i=0; i<gameState.mycelia.length; i++) {
+        expect(gameState.mycelia[i].openEnds.length).toBeLessThanOrEqual(8);
+        expect(gameState.mycelia[i].openEnds.length).toBeGreaterThanOrEqual(1);
+    }
 });
 
 test ('myceliumHasRoom returns true if mycelium starting position spaced out', () => {
