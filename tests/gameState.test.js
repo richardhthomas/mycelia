@@ -128,30 +128,16 @@ test ('randomiseStartingMycelia randomises mycelia params', () => {
     gameState.randomiseStartingMycelia(mocks.fiveMockMyceliaParams());
     expect(gameState.mycelia.length).toBeGreaterThan(1);
     expect(gameState.mycelia.length).toBeLessThan(6);
-    let xposns = [];
-    let yposns = [];
     gameState.mycelia.forEach(mycelium => {
         expect(mycelium.startPosn.xposn).toBeGreaterThan(99);
         expect(mycelium.startPosn.xposn).toBeLessThan(1101);
         expect(mycelium.startPosn.yposn).toBeGreaterThan(99);
         expect(mycelium.startPosn.yposn).toBeLessThan(600);
-        xposns.push(mycelium.startPosn.xposn);
-        yposns.push(mycelium.startPosn.yposn);
     });
-    // 2 issues with code below: 1 - we only want EITHER x or y coord to need to
-    // be more than 100 apart or I'm going to run out of space (esp if the
-    // background blobs have similar rules. 2 - very similar code is required in
-    // randomiseStartingMycelia to actually produce appropraite xposns and
-    // yposns - so are we just testing one piece of code with an identical
-    // piece? Can we find a way to inject good and bad results in to test...? To
-    // achieve this may need to pull out the comparison code into separate
-    // function so I can throw fixed good and bad values at it...
-    //order xposns and yposns in ascending order
-    xposns.sort(function(a,b) {return a-b});
-    yposns.sort(function(a,b) {return a-b});
-    for (let i=1; i<xposns.length; i++) {
-        expect(xposns[i] - xposns[i-1]).toBeGreaterThan(99);
-        expect(yposns[i] - yposns[i-1]).toBeGreaterThan(99);
+    for (let i=0; i<gameState.mycelia.length-1; i++) {
+        for (let j=i+1; j<gameState.mycelia.length; i++) {
+            // add code to check all distances between mycelia here        
+        }
     }
     //still need to write testing for randomised openEnds... once I've decided
     //on the rules governing that
