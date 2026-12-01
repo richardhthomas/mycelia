@@ -132,27 +132,26 @@ test ('randomiseStartingMycelia randomises mycelia params', () => {
         expect(mycelium.startPosn.xposn).toBeGreaterThan(99);
         expect(mycelium.startPosn.xposn).toBeLessThan(1101);
         expect(mycelium.startPosn.yposn).toBeGreaterThan(99);
-        expect(mycelium.startPosn.yposn).toBeLessThan(600);
+        expect(mycelium.startPosn.yposn).toBeLessThan(601);
     });
+    //check that all mycelia starting position are at least 100 apart
     for (let i=0; i<gameState.mycelia.length-1; i++) {
-        for (let j=i+1; j<gameState.mycelia.length; i++) {
-            // add code to check all distances between mycelia here        
+        for (let j=i+1; j<gameState.mycelia.length; j++) {
+            let dist = gameState.mycelia[i].distanceFrom(gameState.mycelia[j].startPosn);
+            expect(dist).toBeGreaterThanOrEqual(100);
         }
     }
     //still need to write testing for randomised openEnds... once I've decided
     //on the rules governing that
 });
 
-test ('lastMyceliaWellSpaced returns true if last mycelia starting position spaced out', () => {
+test ('myceliumHasRoom returns true if mycelium starting position spaced out', () => {
     const gameState = mocks.createMockGameState([mocks.createMockMycelium()]);
     let newMycelium = mocks.createMockMycelium();
     newMycelium.startPosn = {xposn: 300, yposn: 300};
-    gameState.mycelia.push(newMycelium);
-    expect(gameState.lastMyceliaWellSpaced()).toBe(true);
-    gameState.mycelia.pop();
+    expect(gameState.myceliumHasRoom(newMycelium.startPosn)).toBe(true);
     newMycelium.startPosn = {xposn: 200, yposn: 150};
-    gameState.mycelia.push(newMycelium);
-    expect(gameState.lastMyceliaWellSpaced()).toBe(false);
+    expect(gameState.myceliumHasRoom(newMycelium.startPosn)).toBe(false);
 });
     
 test('run on gameState creates new OpenEnds if not paused', () => {

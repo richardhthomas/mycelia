@@ -170,10 +170,10 @@ class GameState {
         }
     }
 
-    lastMyceliaWellSpaced() {
+    myceliumHasRoom(startPosn) {
         let result = true;
-        for (let i=0; i<this.mycelia.length-1; i++) {
-            if (this.mycelia[i].distanceFrom(this.mycelia.at(-1).startPosn) < 100) {
+        for (let i=0; i<this.mycelia.length; i++) {
+            if (this.mycelia[i].distanceFrom(startPosn) < 100) {
                 result = false;
             }
         }
@@ -185,26 +185,21 @@ class GameState {
         let noOfMycelia = Math.floor(Math.random() * 4) + 2;
         for (let i=0; i<noOfMycelia; i++) {
             let myceliumParams = myceliaParams[i];
+            let xPosn, yPosn;
+            do {
+                xPosn = Math.floor(Math.random() * 1000) + 100;
+                yPosn = Math.floor(Math.random() * 500) + 100;
+            } while (! this.myceliumHasRoom({xposn: xPosn, yposn: yPosn}));
             let newMycelium = new Mycelium(
                 myceliumParams[0],  
                 myceliumParams[1],
                 myceliumParams[2],
                 myceliumParams[3],
                 myceliumParams[4],
-                {xposn: 100, yposn: 100},
+                {xposn: xPosn, yposn: yPosn},
                 myceliumParams[6]);
             this.mycelia.push(newMycelium);
         }
-        //remove between 0 and 3 random mycelia from the starting 5
-        //let noOfMyceliaToRemove = Math.floor(Math.random() * 4);
-        //for (let i=0; i<noOfMyceliaToRemove; i++) {
-        //    let indexToRemove = Math.floor(Math.random() * this.mycelia.length);
-        //    this.mycelia.splice(indexToRemove, 1);
-        //}
-        //generate random xposn and yposn for each mycelium. Each must be at
-        //least 100 from the edge and from each other.
-
-
         //generate random starting openEnds for each mycelium.
 
     }
