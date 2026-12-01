@@ -38,21 +38,30 @@ function createMockMycelium() {
         [0,2,4,8]);
 }
 
-function createFiveMockMycelia() {
+//function createFiveMockMycelia() {
+//    const canvas = document.createElement('canvas');
+//    const mycelia = [];
+//    Mycelium.fiveMyceliaParams().forEach(myceliumParams => {
+//        let mycelium = new Mycelium(
+//            myceliumParams[0],
+//            canvas,
+//            myceliumParams[2],
+//            myceliumParams[3],
+//            myceliumParams[4],
+//            myceliumParams[5],
+//            myceliumParams[6]);
+//        mycelia.push(mycelium);
+//    });
+//    return mycelia;
+//}
+
+function fiveMockMyceliaParams() {
+    let myceliaParams = Mycelium.fiveMyceliaParams();
     const canvas = document.createElement('canvas');
-    const mycelia = [];
-    Mycelium.fiveMyceliaParams().forEach(myceliumParams => {
-        let mycelium = new Mycelium(
-            myceliumParams[0],
-            canvas,
-            myceliumParams[2],
-            myceliumParams[3],
-            myceliumParams[4],
-            myceliumParams[5],
-            myceliumParams[6]);
-        mycelia.push(mycelium);
+    myceliaParams.forEach(params => {
+        params[1] = canvas;
     });
-    return mycelia;
+    return myceliaParams;
 }
 
 function createMockOpenEnd() {
@@ -77,4 +86,7 @@ function createMockGrowthDirProb() {
     return {"0": 5, "1": 12, "2": 120, "3": 12, "4": 5};
 }
 
-export {populateMockScreen, createMockMycelium, createFiveMockMycelia, createMockOpenEnd, createMockGameState, createMockGrowthTypeProb, createMockGrowthDirProb};
+export {populateMockScreen, createMockMycelium, fiveMockMyceliaParams, createMockOpenEnd, createMockGameState, createMockGrowthTypeProb, createMockGrowthDirProb};
+
+
+

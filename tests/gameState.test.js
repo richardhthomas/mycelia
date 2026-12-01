@@ -124,8 +124,8 @@ test ('drawStartingMycelia populates screen array', () => {
 });
 
 test ('randomiseStartingMycelia randomises mycelia params', () => {
-    const gameState = mocks.createMockGameState(mocks.createFiveMockMycelia());
-    gameState.randomiseStartingMycelia();
+    const gameState = mocks.createMockGameState([]);
+    gameState.randomiseStartingMycelia(mocks.fiveMockMyceliaParams());
     expect(gameState.mycelia.length).toBeGreaterThan(1);
     expect(gameState.mycelia.length).toBeLessThan(6);
     let xposns = [];
@@ -155,6 +155,15 @@ test ('randomiseStartingMycelia randomises mycelia params', () => {
     }
     //still need to write testing for randomised openEnds... once I've decided
     //on the rules governing that
+});
+
+test ('myceliaWellSpaced returns true if mycelia starting position spaced out', () => {
+    const gameState = mocks.createMockGameState([mocks.createMockMycelium()]);
+    let newMycelium = mocks.createMockMycelium();
+    newMycelium.startPosn = {xposn: 300, yposn: 300};
+    expect(gameState.myceliaWellSpaced()).toBeTrue();
+    newMycelium.startPosn = {xposn: 200, yposn: 150};
+    expect(gameState.myceliaWellSpaced()).toBeFalse();
 });
     
 test('run on gameState creates new OpenEnds if not paused', () => {

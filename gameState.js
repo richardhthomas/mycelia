@@ -170,13 +170,27 @@ class GameState {
         }
     }
 
-    randomiseStartingMycelia() {
-        //remove between 0 and 3 random mycelia from the starting 5
-        let noOfMyceliaToRemove = Math.floor(Math.random * 4);
-        for (let i=0; i<noOfMyceliaToRemove; i++) {
-            let indexToRemove = Math.floor(Math.random * this.mycelia.length);
-            this.mycelia.splice(indexToRemove, 1);
+    randomiseStartingMycelia(myceliaParams) {
+        //create between 2 and 5 mycelia
+        let noOfMycelia = Math.floor(Math.random() * 4) + 2;
+        for (let i=0; i<noOfMycelia; i++) {
+            let myceliumParams = myceliaParams[i];
+            let newMycelium = new Mycelium(
+                myceliumParams[0],  
+                myceliumParams[1],
+                myceliumParams[2],
+                myceliumParams[3],
+                myceliumParams[4],
+                {xposn: 100, yposn: 100},
+                myceliumParams[6]);
+            this.mycelia.push(newMycelium);
         }
+        //remove between 0 and 3 random mycelia from the starting 5
+        //let noOfMyceliaToRemove = Math.floor(Math.random() * 4);
+        //for (let i=0; i<noOfMyceliaToRemove; i++) {
+        //    let indexToRemove = Math.floor(Math.random() * this.mycelia.length);
+        //    this.mycelia.splice(indexToRemove, 1);
+        //}
         //generate random xposn and yposn for each mycelium. Each must be at
         //least 100 from the edge and from each other.
 
