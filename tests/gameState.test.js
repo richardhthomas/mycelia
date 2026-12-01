@@ -157,13 +157,16 @@ test ('randomiseStartingMycelia randomises mycelia params', () => {
     //on the rules governing that
 });
 
-test ('myceliaWellSpaced returns true if mycelia starting position spaced out', () => {
+test ('lastMyceliaWellSpaced returns true if last mycelia starting position spaced out', () => {
     const gameState = mocks.createMockGameState([mocks.createMockMycelium()]);
     let newMycelium = mocks.createMockMycelium();
     newMycelium.startPosn = {xposn: 300, yposn: 300};
-    expect(gameState.myceliaWellSpaced()).toBeTrue();
+    gameState.mycelia.push(newMycelium);
+    expect(gameState.lastMyceliaWellSpaced()).toBe(true);
+    gameState.mycelia.pop();
     newMycelium.startPosn = {xposn: 200, yposn: 150};
-    expect(gameState.myceliaWellSpaced()).toBeFalse();
+    gameState.mycelia.push(newMycelium);
+    expect(gameState.lastMyceliaWellSpaced()).toBe(false);
 });
     
 test('run on gameState creates new OpenEnds if not paused', () => {

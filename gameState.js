@@ -170,6 +170,16 @@ class GameState {
         }
     }
 
+    lastMyceliaWellSpaced() {
+        let result = true;
+        for (let i=0; i<this.mycelia.length-1; i++) {
+            if (this.mycelia[i].distanceFrom(this.mycelia.at(-1).startPosn) < 100) {
+                result = false;
+            }
+        }
+        return result;
+    }
+
     randomiseStartingMycelia(myceliaParams) {
         //create between 2 and 5 mycelia
         let noOfMycelia = Math.floor(Math.random() * 4) + 2;
