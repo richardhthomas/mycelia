@@ -91,26 +91,11 @@ function dropHandler(ev, gameState) {
 
 
 window.onload = function() {
-    let mycelium1 = new Mycelium(
-        "primary",
-        document.getElementById("play-area-canvas-first"),
-        {bigger: 40, split: 20, nothing: 400},
-        {"0": 5, "1": 12, "2": 120, "3": 12, "4": 5},
-        "hsl(0 100 50)",
-        {xposn:600, yposn:350},
-        [0,2,4,6,8,10,12,14]);
-    let mycelium2 = new Mycelium(
-        "secondary",
-        document.getElementById("play-area-canvas-second"),
-        {bigger: 40, split: 20, nothing: 400},
-        {"0": 5, "1": 12, "2": 120, "3": 12, "4": 5},
-        "blue",
-        {xposn:300, yposn:174},
-        [6,8]);
     var gameState = new GameState(
-        [mycelium1], // add mycelium2 back to this array when I want the blue one back
+        [],
         100,
         document.getElementById("play-area-canvas-background"));
+    gameState.randomiseStartingMycelia(Mycelium.fiveMyceliaParams());
     drawPlayAreaBackground(gameState.backgroundCanvas, gameState.backgroundCtx);
     gameState.drawStartingMycelia();
 

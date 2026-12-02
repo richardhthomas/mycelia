@@ -247,15 +247,6 @@ class Mycelium {
         return openEnds;
     }
 
-    static fiveMycelia() {
-        const mycelia = [];
-        this.fiveMyceliaParams().forEach(myceliumParams => {
-            let mycelium = new Mycelium(...myceliumParams);
-            mycelia.push(mycelium);
-        });
-        return mycelia;
-    }
-
     static fiveMyceliaParams() {
         return [
             [
